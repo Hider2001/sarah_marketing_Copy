@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نكهات كافية - مقترح التسويق الرقمي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Control Panel -->
+    <div class="control-panel" id="controlPanel">
+        <div class="panel-header">
+            <h3><i class="fas fa-cog"></i> لوحة التحكم</h3>
+            <p>قم بتعديل المعلومات ثم اضغط طباعة</p>
+        </div>
+        
+        <div class="panel-tabs">
+            <button class="tab-btn active" onclick="showTab('client-tab')"><i class="fas fa-user"></i> العميل</button>
+            <button class="tab-btn" onclick="showTab('agency-tab')"><i class="fas fa-building"></i> الوكالة</button>
+            <button class="tab-btn" onclick="showTab('pricing-tab')"><i class="fas fa-dollar-sign"></i> الأسعار</button>
+            <button class="tab-btn" onclick="showTab('content-tab')"><i class="fas fa-file-alt"></i> المحتوى</button>
+        </div>
+
+        <div class="panel-content">
+            <!-- Client Tab -->
+            <div id="client-tab" class="tab-content active">
+                <div class="form-group">
+                    <label>اسم العميل:</label>
+                    <input type="text" id="clientNameInput" value="نكهات كافية" oninput="updateContent()">
+                </div>
+                <div class="form-group">
+                    <label>عنوان العرض:</label>
+                    <input type="text" id="proposalTitleInput" value="مقترح التسويق الرقمي" oninput="updateContent()">
+                </div>
+                <div class="form-group">
+                    <label>الشعار (Tagline):</label>
+                    <input type="text" id="taglineInput" value="Smooth & Comfortable Experience" oninput="updateContent()">
+                </div>
+            </div>
+
+            <!-- Agency Tab -->
+            <div id="agency-tab" class="tab-content">
+                <div class="form-group">
+                    <label>اسم الوكالة:</label>
+                    <input type="text" id="agencyNameInput" value="MANJAM" oninput="updateContent()">
+                </div>
+                <div class="form-group">
+                    <label>العنوان:</label>
+                    <textarea id="agencyAddressInput" rows="2" oninput="updateContent()">Algeria Street - in front of the Libyan Center - Al-Numan Tower - fourth floor, Apartment No. 403</textarea>
+                </div>
+                <div class="form-group">
+                    <label>رقم الهاتف:</label>
+                    <input type="text" id="agencyPhoneInput" value="00967 772 417 884" oninput="updateContent()">
+                </div>
+                <div class="form-group">
+                    <label>البريد الإلكتروني:</label>
+                    <input type="text" id="agencyEmailInput" value="info@manjam.agency" oninput="updateContent()">
+                </div>
+                <div class="form-group">
+                    <label>الموقع الإلكتروني:</label>
+                    <input type="text" id="agencyWebsiteInput" value="www.manjam.agency" oninput="updateContent()">
+                </div>
+                <div class="form-group">
+                    <label>السنة:</label>
+                    <input type="text" id="yearInput" value="2024" oninput="updateContent()">
+                </div>
+            </div>
+
+            <!-- Pricing Tab -->
+            <div id="pricing-tab" class="tab-content">
+                <div class="form-group">
+                    <label>سعر التسويق الالكتروني ($):</label>
+                    <input type="number" id="priceMarketingInput" value="300" oninput="updateContent()">
+                </div>
+                <div class="form-group">
+                    <label>سعر التصميم الجرافيكي ($):</label>
+                    <input type="number" id="priceDesignInput" value="180" oninput="updateContent()">
+                </div>
+                <div class="form-group">
+                    <label>سعر الريلزات ($):</label>
+                    <input type="number" id="priceReelsInput" value="250" oninput="updateContent()">
+                </div>
+            </div>
+
+            <!-- Content Tab -->
+            <div id="content-tab" class="tab-content">
+                <div class="form-group">
+                    <label>نص "لماذا نحن":</label>
+                    <textarea id="whyUsInput" rows="4" oninput="updateContent()">يجب عليك العمل معنا لأننا نركز على الفاعلية في اعمالنا ونعطيها الاولوية في كل أعمالنا. بالإضافة إلى ذلك، يتمتع فريقنا بخبرة واسعة وتقنيات متنوعة للتوصل إلى أفكار إبداعية فريدة، حيث أن كل عضو متخصص في مجاله.</textarea>
+                </div>
+                <div class="form-group">
+                    <label>نص "من نحن":</label>
+                    <textarea id="whoWeAreInput" rows="4" oninput="updateContent()">نحن وكالة إبداعية، نقدم أعلى مستويات الإنتاج الفني والإبداعي. في وكالة منجم، نركز بشكل كبير على صياغة أفكار مميزة والاستفادة منها لحل المشكلات وتعزيز الجهود التسويقية لعملائنا.</textarea>
+                </div>
+                <div class="form-group">
+                    <label>تعديل شامل لباقي المحتوى:</label>
+                    <p style="margin: 8px 0 12px; font-size: 12px; opacity: 0.8;">
+                        يمكنك تعديل أي نص داخل العرض مباشرة من هنا، باستثناء صفحة "ما الذي يميزنا" لأنها ثابتة.
+                    </p>
+                    <div id="dynamicTextFields"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="panel-actions">
+            <button class="btn-print" onclick="window.print()"><i class="fas fa-print"></i> طباعة / حفظ PDF</button>
+            <button class="btn-reset" onclick="resetDefaults()"><i class="fas fa-undo"></i> استعادة الافتراضي</button>
+        </div>
+    </div>
+
+    <!-- Toggle Panel Button (visible when panel is hidden) -->
+    <button class="toggle-panel" id="togglePanel" onclick="togglePanel()"><i class="fas fa-cog"></i></button>
+
+    <!-- Page 1: Cover -->
+    <section class="page cover-page">
+        <div class="cover-content">
+            <div class="cover-header">
+                <div class="contact-info">
+                    <p id="coverAddress">Algeria Street - in front of the Libyan Center - Al-Numan Tower - fourth floor, Apartment No. 403</p>
+                    <p id="coverYear">2024</p>
+                    <p id="coverPhone">00967 772 417 884</p>
+                    <p id="coverWebsite">www.manjam.agency</p>
+                    <p id="coverEmail">info@manjam.agency</p>
+                </div>
+            </div>
+            <div class="cover-main">
+                <h1 class="client-name" id="coverClientName">نكهات كافية</h1>
+                <h2 class="proposal-title" id="coverProposalTitle">مقترح التسويق الرقمي</h2>
+                <div class="tagline" id="coverTagline">
+                    <span>Smooth</span>
+                    <span>&</span>
+                    <span>Comfortable</span>
+                    <span>Experience</span>
+                </div>
+            </div>
+            <div class="cover-footer">
+                <div class="agency-logo">
+                    <img src="global agency.jpg" alt="Global Agency Logo" class="agency-logo-img">
+                    <span class="logo-text" id="coverAgencyName">MANJAM</span>
+                    <span class="logo-subtitle">Graphic Design & Marketing</span>
+                </div>
+            </div>
+        </div>
+        <div class="cover-accent"></div>
+    </section>
+
+    <!-- Page 2: Why Us -->
+    <section class="page why-us-page">
+        <div class="page-header">
+            <h2 class="section-title">لماذا نحن ؟</h2>
+        </div>
+        <div class="page-content">
+            <div class="text-box">
+                <p id="whyUsText">يجب عليك العمل معنا لأننا نركز على الفاعلية في اعمالنا ونعطيها الاولوية في كل أعمالنا. بالإضافة إلى ذلك، يتمتع فريقنا بخبرة واسعة وتقنيات متنوعة للتوصل إلى أفكار إبداعية فريدة، حيث أن كل عضو متخصص في مجاله. كما اننا نركز على خلق تجربة مثالية وسلسة للعميل، سواء في التواصل أو في العمل نفسه، وهذا هو وعد العلامة التجارية الذي نقدمه لعملاءنا.</p>
+            </div>
+            <div class="note-box">
+                <p id="noteBoxText">تم كتابة هذا العرض بناءً على تحليل الجمهور المستهدف وتحليل بعض المنافسين في قطاع الكافيهات بشكل خاص والطعام بشكل عام وذلك لمعرفة سلوك العميل المستهدف، كل ما تم ذكره في هذا العرض يعتبر ملزماً لنا.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 3: Who We Are -->
+    <section class="page who-we-are-page">
+        <div class="page-header">
+            <h2 class="section-title">من نحن ؟</h2>
+        </div>
+        <div class="page-content">
+            <div class="side-goal">
+                <span class="goal-label">هدفنا</span>
+                <span class="goal-text">تمكين العلامات التجارية</span>
+            </div>
+            <div class="text-content">
+                <p id="whoWeAreText">نحن وكالة إبداعية، نقدم أعلى مستويات الإنتاج الفني والإبداعي. في وكالة منجم، نركز بشكل كبير على صياغة أفكار مميزة والاستفادة منها لحل المشكلات وتعزيز الجهود التسويقية لعملائنا. وفي هذا السياق، نعمل بدقة على بناء هوية علامة تجارية تتوافق مع الأهداف التسويقية الشاملة لكل نشاط نقوم بالعمل معه وذلك لغرض تمكين هذه الانشطة وبناء علامة تجارية صحيحة.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 4: What We Will Do -->
+    <section class="page what-we-do-page">
+        <div class="page-header">
+            <h2 class="section-title">What are we going to do?</h2>
+            <h3 class="subtitle">مالذي سنقدمه ؟</h3>
+        </div>
+        <div class="services-grid">
+            <div class="service-item">
+                <div class="service-icon"><i class="fas fa-mobile-alt"></i></div>
+                <span>إدارة مواقع التواصل الاجتماعي</span>
+            </div>
+            <div class="service-item">
+                <div class="service-icon"><i class="fas fa-palette"></i></div>
+                <span>إعداد المحتوى المؤثر الفعال</span>
+            </div>
+            <div class="service-item">
+                <div class="service-icon"><i class="fas fa-pen-nib"></i></div>
+                <span>إعداد التصاميم</span>
+            </div>
+            <div class="service-item">
+                <div class="service-icon"><i class="fas fa-chart-bar"></i></div>
+                <span>المراقبة والتحليل</span>
+            </div>
+            <div class="service-item">
+                <div class="service-icon"><i class="fas fa-comments"></i></div>
+                <span>الإجابة على الاستفسارات</span>
+            </div>
+            <div class="service-item">
+                <div class="service-icon"><i class="fas fa-film"></i></div>
+                <span>فيديوهات الموشن جرافيك</span>
+            </div>
+            <div class="service-item">
+                <div class="service-icon"><i class="fas fa-video"></i></div>
+                <span>فيديوهات الريلز (تصوير - تحريك)</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 5: Content Marketing -->
+    <section class="page content-marketing-page">
+        <div class="page-header">
+            <h2 class="section-title">مالذي سنقدمه ؟</h2>
+            <h3 class="subtitle">التسويق بالمحتوى</h3>
+        </div>
+        <div class="page-content">
+            <div class="content-intro">
+                <p id="contentMarketingP1">نعمل وفق خطط محتوى شهرية يتم تقديمها لك للموافقة عليها قبل البدء بالعمل، وتحتوي هذه الخطط على أنواع المحتوى المختلفة التي يرغب بها الجمهور، بدءاً من المحتوى القيمي إلى المحتوى التفاعلي، وصولاً في النهاية إلى المحتوى الترويجي الذي يهدف إلى البيع.</p>
+                <p id="contentMarketingP2">وبناءً على التحليل الذي تم إجراؤه، فإن اكثر محتوى قد يحتاجه نشاطك التجاري هو المحتوى القيمي الذي يساعد في بناء العلامة التجارية بشكل كبير.</p>
+            </div>
+            <div class="numbered-sections">
+                <div class="num-section">
+                    <span class="num">01</span>
+                    <h4>تحسين محركات البحث</h4>
+                    <p id="seoSectionP">في مجال تحسين محركات البحث (SEO)، نعمل على الحصول على الكلمات المفتاحية الأكثر شيوعاً في اليمن والاستفادة منها لتحسين اداء محركات البحث على Google وعبر منصات التواصل الاجتماعي المختلفة، لتتصدر محركات البحث على جوجل.</p>
+                </div>
+                <div class="num-section">
+                    <span class="num">02</span>
+                    <h4>الاعلانات المدفوعة</h4>
+                    <p>في هذا القسم، سوف نركز على إدارة الإعلانات المدفوعة وإعدادات الحساب ومراقبة وتقييم عملية التسويق الرقمي على منصات التواصل الاجتماعي. وسوف نختار المنصات المختلفة بعناية لضمان الوصول إلى الفئة المستهدفه بدقة.</p>
+                </div>
+                <div class="num-section">
+                    <span class="num">03</span>
+                    <h4>المؤثرين والمشهورين</h4>
+                    <p>في هذا القسم، سوف نركز على اختيار المؤثرين المناسبين لتمثيل العلامة التجارية وبدلاً من الاعلانات قصيرة المدى سيتم الاتفاق على عقود الرعاية والتي تساهم بشكل كبير في بناء علامة تجارية قوية.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 6: Content Types -->
+    <section class="page content-types-page">
+        <div class="page-header">
+            <h2 class="section-title">التسويق بالمحتوى</h2>
+        </div>
+        <div class="page-content">
+            <p class="intro-text">يعتبر التسويق بالمحتوى احد اهم انواع التسويق في الوقت الحالي حيث يساعد بشكل كبير على بناء العلامة التجارية وخلق تفاعل بين الانشطة التجارية وجمورها المستهدف.</p>
+            <p class="intro-text" id="contentTypesIntroP2">في وكالة منجم الابداعية نعمل على خلق محتوى مناسب للفئة المستهدفه ويعبر عن شخصية العلامة التجارية وقيمها ليكون التسويق لغرض بناء علامة تجارية قوية وصحيحة أيضاً.</p>
+            <p class="highlight-text">ولعل اهم انواع المحتوى المناسب ل<span data-bind="clientName">نكهات كافية</span>، هو المحتوى التالي:</p>
+            
+            <div class="content-types-grid">
+                <div class="content-type-card">
+                    <span class="type-num">01</span>
+                    <h4>المحتوى القيمي</h4>
+                    <p id="contentType1P">هو المحتوى الذي يضيف القيمة للجمهور، وقد تكون هذه القيمة هي المتعة فيديوهات فكاهية مثلاً. ولعل اهم ما سنركز عليه خلال التسويق الرقمي هو الوصول لفئة الشباب بشكل خاص وجعل شخصية العلامة التجارية للكافية حيوية وشبابيه بشكل كبير.</p>
+                </div>
+                <div class="content-type-card">
+                    <span class="type-num">02</span>
+                    <h4>المحتوى التفاعلي</h4>
+                    <p id="contentType2P">هو المحتوى الذي يهدف إلى تفاعل الجمهور مع العلامة التجارية هذا النوع من المحتوى يتناسب بشكل كبير مع من يرغبون ببناء علامة تجارية شبابية وقريبة من الناس.</p>
+                </div>
+                <div class="content-type-card">
+                    <span class="type-num">03</span>
+                    <h4>المحتوى المواكب</h4>
+                    <p id="contentType3P">هو المحتوى الذي يُصنع بغرض مواكبة الاحداث الرائجة كموسم الاعراس مثلاً حيث يمكن الاستفادة منه في صنع محتوى ترويجي مثلاً "<span data-bind="clientName">نكهات كافية</span> المكان الانسب عشان تعزم مرتك فيه وتتعرف عليها اكثر". يعتمد هذا المحتوى بشكل كبير على ماهو رائج على مواقع التواصل الاجتماعي لغرض زيادة الوصول والظهور في مواقع التواصل الاجتماعي.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 7: Visual Content -->
+    <section class="page visual-content-page">
+        <div class="page-header">
+            <h2 class="section-title">التسويق بالمحتوى</h2>
+        </div>
+        <div class="page-content">
+            <p class="intro-text" id="visualContentIntroP">نعطي اهتمام كبير للجانب البصري لانه يعتبر الصورة التي تظهر بها العلامة التجارية امام جمهورها ونقوم باختيار انواع الانتائج المرئي الذي سنقوم باستخدامه بعناية فائقة</p>
+            <p class="highlight-text">ولعل اهم انواع الانتاج البصري الذي سيتم استخدامه هو التالي:</p>
+            
+            <div class="visual-types">
+                <div class="visual-item">
+                    <div class="visual-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h4>التصميم الجرافيكي</h4>
+                    <p id="graphicDesignP">سنستخدم تصاميم الدمج بشكل كبير وذلك لاظهار المنتجات بشكلها الحقيقي كما يمكننا الحصول على نتيجة اكثر احترافية.</p>
+                </div>
+                <div class="visual-item">
+                    <div class="visual-icon"><i class="fas fa-camera"></i></div>
+                    <h4>الصور الثابتة</h4>
+                    <p id="photosP">سيتم استخدام الصور الثابته لاظهار المنتجات او التجهيزات التي يتميز بها <span data-bind="clientName">نكهات كافية</span> على وجه الخصوص.</p>
+                </div>
+                <div class="visual-item">
+                    <div class="visual-icon"><i class="fas fa-play-circle"></i></div>
+                    <h4>الفيديوهات القصيرة</h4>
+                    <p id="shortVideosP">تعتبر الفيديوهات القصيرة هي الاكثر انتشاراً في الوقت الحالي لذلك سيتم عمل فيديوهات فكاهية وقصيرة ومناسبة للشباب.</p>
+                </div>
+            </div>
+            <p class="note">** لمشاهدة الفيديوهات يرجى الرجوع للنسخة الرقمية من مقترح التسويق الرقمي</p>
+        </div>
+    </section>
+
+    <!-- Page 8: SEO & Ads -->
+    <section class="page seo-ads-page">
+        <div class="page-content">
+            <div class="seo-section">
+                <h3>تحسين محركات البحث</h3>
+                <p id="seoDetailP">لاشك ان الانشطة التجارية التي تحقق ظهور اكثر تحقق نتائج افضل على مستوى المبيعات او سمعة العلامة التجارية لذا فاننا نركز على تصدر محركات البحث من خلال تحسين ظهور <span data-bind="clientName">نكهات كافية</span> خلال محركات البحث جوجل حيث سيتم التركيز على الكلمات المفتاحية الاكثر بحثاً مثل كلمة #كافية #كافيهات_اليمن #البن_اليمني وغيرها من الكلمات المفتاحية التي سيتم البحث عنها بعناية وزيادة فرص ظهور <span data-bind="clientName">نكهات كافية</span> عند البحث عن احدى الكلمات المفتاحية المذكورة سابقاً.</p>
+            </div>
+            <div class="ads-section">
+                <h3>الاعلانات المدفوعة</h3>
+                <p>تحقق منصة فيسبوك وانستغرام افضل النتائج في الحملات الاعلانية المدفوعة في اليمن، لذا نحرص على اطلاق حملات اعلانية مدروسة بعناية للوصول للفئة المستهدفه بافضل صورة ممكنة حيث نعمل وفق منهجية صحيحة بالاعلانات تبدأ بزيادة وعي العميل ومن ثم اجراء عملية التحويل المناسبة، كما اننا نقدم خدمة الاعلانات المدفوعة على جوجل لزيادة ظهور العلامة التجارية وزيادة فرص المنافسة كون الاعلانات المدفوعة على منصة جوجل تعتبر قليله وبالتالي ستكون هناك فرص اكبر وافضل لظهور العلامة التجارية.</p>
+                <p>نعمل دائماً على مراقبة اداء الحملات الاعلانية والاستفادة منها وتطويرها بشكل مستمر من اجل الحصول على افضل النتائج.</p>
+            </div>
+            <div class="two-columns">
+                <div class="google-business">
+                    <h3>إدارة الملف التجاري على جوجل</h3>
+                    <p>تعتبر منصة جوجل من اكثر المنصات استخداماً في العالم وإدارة الملف التجاري في جوجل تتضمن ادارة المحتوى وتحديث البيانات وخدمة العملاء الرقمية، وعن طريقها يمكننا الحصول على بيانات هامة مثل الكلمات التي استخدمها العملاء في البحث عن النشاط التجاري و عدد مرات البحث وتاريخ البحث وعدد الزيارات وغيرها من المعلومات الهامة التي تساعد في اتخاذ القرار.</p>
+                </div>
+                <div class="influencers">
+                    <h3>المؤثرين والمشهورين</h3>
+                    <p>يعتبر التسويق بالمؤثرين الطريق السريع للحصول على ثقة العملاء المحتملين وذلك نظراً لعدد المتابعين والثقة التي تم خلقها، سيتم التعاقد مع المؤثرين بعقود رعاية ربع أو نصف سنوية وسيتم التعاقد مع المشهورين كاعلانات في بعض الفترات لغرض زيادة الوصول والزيارات والمتابعين.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 9: What Distinguishes Us -->
+    <section class="page distinguishes-page">
+        <div class="page-header">
+            <h2 class="section-title">ما الذي يميزنا ؟</h2>
+        </div>
+        <div class="page-content">
+            <p class="intro-text">توجد العديد من المميزات التي تقدمها وكالتنا الإبداعية وكل هذه المميزات وجدت لخلق تجربة سلسة ومريحة لعملاءنا.</p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <span class="feature-num">01</span>
+                    <div class="feature-content">
+                        <h4>تحليل المنافسين</h4>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">02</span>
+                    <div class="feature-content">
+                        <h4>إعداد الخطط التسويقية الرقمية</h4>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">03</span>
+                    <div class="feature-content">
+                        <h4>إعداد خطة النشر والأفكار الإبداعية</h4>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">04</span>
+                    <div class="feature-content">
+                        <h4>إعداد المحتوى والتصميم</h4>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">05</span>
+                    <div class="feature-content">
+                        <h4>خدمة العملاء الرقمية</h4>
+                    </div>
+                </div>
+                <div class="feature-item">
+                    <span class="feature-num">06</span>
+                    <div class="feature-content">
+                        <h4>إعداد تقارير الإنجاز</h4>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="key-features">
+                <div class="key-feature">
+                    <h4>القدرة على العمل بمختلف أساليب التصميم</h4>
+                </div>
+                <div class="key-feature">
+                    <h4>السرعة والإنجاز</h4>
+                </div>
+                <div class="key-feature">
+                    <h4>تعامل سلس ومريح</h4>
+                </div>
+                <div class="key-feature">
+                    <h4>أفكار إبداعية وخارج الصندوق تحل مشاكل العملاء</h4>
+                </div>
+                <div class="key-feature">
+                    <h4>نقدم تقارير شهرية مفصلة</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 10: Work Stages -->
+    <section class="page work-stages-page">
+        <div class="page-header">
+            <h2 class="section-title">مراحل العمل</h2>
+        </div>
+        <div class="page-content">
+            <div class="stages-grid">
+                <div class="stage-item">
+                    <span class="stage-num">01</span>
+                    <h4>تحليل المنافسين</h4>
+                    <p>خلال هذه المرحلة يتم تحليل المنافسين ومعرفة نقاط القوة ونقاط الضعف لدى المنافسين والإستفادة منها بالشكل الصحيح. كما يتم خلال هذه المرحلة بناء نبرة العلامة التجارية لتصبح مناسبة و مميزة عن المنافسين كما يتم تحدد نوع وأسلوب التصميم الذي سيتم إعتماده بشكل اساسي وما سيتم إعتماده بشكل ثانوي.</p>
+                </div>
+                <div class="stage-item">
+                    <span class="stage-num">02</span>
+                    <h4>إعداد الخطط التسويقية الرقمية</h4>
+                    <p>سنقوم بإعداد الخطة التسويقية الرقمية للشركة بالتنسيق مع مدير التسويق لديكم لضمان تماشي اهداف خطة التسويق الرقمي مع الخطة التسويقية للشركة، تشمل الخطة التسويقية رسائل اعلانية شهرية او نصف شهرية تتماشى مع الرسائل الاعلانية الاساسية الخاصة بالشركة.</p>
+                </div>
+                <div class="stage-item">
+                    <span class="stage-num">03</span>
+                    <h4>إعداد خطة النشر والأفكار الإبداعية</h4>
+                    <p>في هذه لمرحلة يتم عمل جلسات العصف الذهني والتي تنتج عنها الأفكار الإبداعية المناسبة للنشاط التجاري ويتم تلخيص و وضع نتائج العصف الذهني كخطة نشر شهرية تتضمن أنواع المنشورات (قيمي - تفاعلي - مواكب) كما يتضمن نبذة بسيطة عن المحتوى وتاريخ النشر.</p>
+                </div>
+                <div class="stage-item">
+                    <span class="stage-num">04</span>
+                    <h4>إعداد المحتوى والتصميم والتصوير</h4>
+                    <p>في هذه لمرحلة يتم إعداد المحتوى و التصاميم بمختلف أنواعها وقياساتها المختلفة والتي تناسب جميع منصات مواقع التواصل الإجتماعي، كما يتم رسم افكار للتصميم وبدء العمل عليها واعداد التصاميم في مختلف القياسات التي قد تحتاجها العلامة التجارية و إرسالها للعميل واطلاعه على كل التفاصيل قبل النشر.</p>
+                </div>
+                <div class="stage-item">
+                    <span class="stage-num">05</span>
+                    <h4>خدمة العملاء الرقمية</h4>
+                    <p class="quote">«الرد السريع على تعليقات المتفاعلين يخلق تجربة إيجابية»</p>
+                    <p>نقدم خدمة الرد على جميع استفسارات العملاء في التعليقات، لدينا موظفون تم تدريبهم على كيفية التعامل مع العملاء والرد على التعليقات السلبية او الإيجابية وامتصاص غضب العميل باحترافية ورفع تقارير بخصوص الشكاوي والمقترحات التي تصل عبر الصفحة اولاً بأول، نقدم هذه الخدمة على مدار 15 ساعه يومياً، تشمل أيام الإجازات الأسبوعية والرسمية.</p>
+                    <p class="hours">منذ الساعه 8 صباحاً وحتى الساعه 11 مساءً</p>
+                </div>
+                <div class="stage-item">
+                    <span class="stage-num">06</span>
+                    <h4>إعداد تقرير الإنجاز</h4>
+                    <p>تعتبر هذه هي المرحلة الأخيرة وتساهم بشكل كبير في قياس تقدم الشركة ومعرفة المشاكل التي يواجهها العملاء مما يساعد على إيجاد حلول سريعة لمشاكلهم يتضمن التقرير عدد مرات وصول المنشورات كما يتضمن نسب مئوية تشير إلى نسبة تفاعل المعجبين في الصفحة و عدد المعجبين الجدد ويتضمن التقرير معلومات تسمح بقياس مدى تحقق الأهداف التسويقية التي تم وضعها مسبقاً.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 11: Pricing -->
+    <section class="page pricing-page">
+        <div class="page-header">
+            <h2 class="section-title">العرض المالي</h2>
+        </div>
+        <div class="page-content">
+            <div class="pricing-table">
+                <div class="table-header">
+                    <span>البند</span>
+                    <span>الوصف</span>
+                    <span>الوقت</span>
+                    <span>السعر</span>
+                </div>
+                <div class="table-row">
+                    <span class="item-name">التسويق الالكتروني وإدارة مواقع التواصل الاجتماعي</span>
+                    <span class="item-desc">
+                        - اعداد خطة التسويق الرقمية.<br>
+                        - كتابة محتوى التصاميم.<br>
+                        - كتابة محتوى الحسابات خللال الشهر.<br>
+                        - إعداد و تنفيذ الحملات الإعلانية الممولة في Google و Meta و تحليلها.<br>
+                        - الرد على التعليقات.<br>
+                        - تحليل الصفحة و تقييم الأداء.<br>
+                        - تحليل المنافسين.
+                    </span>
+                    <span class="item-time">شهر</span>
+                    <span class="item-price" id="priceMarketing">$300</span>
+                </div>
+                <div class="table-row">
+                    <span class="item-name">التصميم الجرافيكي</span>
+                    <span class="item-desc">
+                        - تصميم 10 تصاميم خلال الشهر، بجميع المقاسات المطلوبة (حالة-بوستر).<br>
+                        - تصاميم اضافية للاحداث الرائجة (الترند).
+                    </span>
+                    <span class="item-time">شهر</span>
+                    <span class="item-price" id="priceDesign">$180</span>
+                </div>
+                <div class="table-row">
+                    <span class="item-name">ريلزات</span>
+                    <span class="item-desc">
+                        - تصوير 4 ريلزات + مونتاج 4 ريلزات
+                    </span>
+                    <span class="item-time">شهر</span>
+                    <span class="item-price" id="priceReels">$250</span>
+                </div>
+                <div class="table-row total-row">
+                    <span class="total-label">الإجمالي</span>
+                    <span class="total-price" id="priceTotal">$730</span>
+                </div>
+            </div>
+            <div class="notes">
+                <p>- تكاليف التمويل ليست من بين التكاليف التي تم حسابها.</p>
+                <p>- يتم تسليم خطة المحتوى قبل 10 من بداية الشهر الجديد.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Page 12: Thank You -->
+    <section class="page thank-you-page">
+        <div class="thank-you-content">
+            <h2 class="thank-you-title">شكراً لكم</h2>
+            <div class="tagline" id="thankYouTagline">
+                <span>Smooth</span>
+                <span>&</span>
+                <span>Comfortable</span>
+                <span>Experience</span>
+            </div>
+        </div>
+        <div class="thank-you-footer">
+            <div class="contact-info">
+                <p id="footerAddress">Algeria Street - in front of the Libyan Center - Al-Numan Tower - fourth floor, Apartment No. 403</p>
+                <p id="footerPhone">00967 772 417 884</p>
+                <p id="footerEmail">info@manjam.agency</p>
+            </div>
+            <div class="agency-logo">
+                <img src="global agency.jpg" alt="Global Agency Logo" class="agency-logo-img">
+                <span class="logo-text" id="footerAgencyName">MANJAM</span>
+                <span class="logo-subtitle">Graphic Design & Marketing</span>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
